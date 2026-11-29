@@ -1,17 +1,18 @@
 <?php
 /**
  * Plugin Name: Catalog Mode by Link
- * Plugin URI: https://wordpress.org/plugins/
+ * Plugin URI: https://github.com/devlailson/woocommerce-catalog-mode-by-link
  * Description: Enables WooCommerce catalog mode via a URL parameter by hiding prices, disabling purchases, and optionally blocking single product pages. Includes a WhatsApp quote button and an admin settings panel.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Lailson Oliveira
  * Author URI: https://lailson.dev
  * Text Domain: wc-catalog-mode-by-link
  * Domain Path: /languages
  * Requires at least: 6.0
+ * Tested up to: 7.1
  * Requires PHP: 7.4
  * WC requires at least: 7.0
- * WC tested up to: 9.0
+ * WC tested up to: 11.3
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -32,10 +33,24 @@ final class WC_Catalog_Mode_By_Link {
 
         add_action('plugins_loaded', [$this, 'bootstrap']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
+
+        add_action('before_woocommerce_init', [$this, 'declare_woocommerce_compatibility']);
     }
 
     public function load_textdomain() {
         load_plugin_textdomain(self::TEXT_DOMAIN, false, dirname(plugin_basename(__FILE__)) . '/languages');
+    }
+
+    /**
+     * Declare compatibility with WooCommerce features used by this plugin.
+     */
+    public function declare_woocommerce_compatibility() {
+        if (!class_exists('\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil')) {
+            return;
+        }
+
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_orders_table', __FILE__, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', __FILE__, true);
     }
 
     /** =========================
@@ -90,7 +105,7 @@ final class WC_Catalog_Mode_By_Link {
         if (!$this->is_catalog_mode()) return;
 
         $css = plugin_dir_url(__FILE__) . 'assets/style.css';
-        wp_enqueue_style('wc-catalog-mode-by-link', $css, [], '1.2.0');
+        wp_enqueue_style('wc-catalog-mode-by-link', $css, [], '1.2.1');
     }
 
     /** =========================

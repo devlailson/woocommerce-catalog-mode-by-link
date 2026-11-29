@@ -1,9 +1,9 @@
 === Catalog Mode by Link ===
-Contributors: Lailson Oliveira
+Contributors: lailsonoliveira
 Tags: woocommerce, catalog mode, b2b, whatsapp, quotation
 Requires at least: 6.0
-Tested up to: 6.5
-Stable tag: 1.2.0
+Tested up to: 7.1
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -39,10 +39,18 @@ Yes. You can change both key and value in the settings page.
 Yes. Enable "Block single product pages" and set the redirect URL.
 
 == Changelog ==
+= 1.2.1 =
+* Updated compatibility information for WordPress 7.1 and WooCommerce 11.3.
+* Declared compatibility with WooCommerce HPOS and cart/checkout blocks.
+* Corrected the plugin URI and the WordPress.org contributor username.
+
 = 1.2.0 =
 * Added admin option to block single product pages and configure redirect URL.
 * Improved settings and sanitization.
 
 == Upgrade Notice ==
+= 1.2.1 =
+Compatibility update for WordPress 7.1 and WooCommerce 11.3. No action required.
+
 = 1.2.0 =
 Adds configurable single product blocking and redirect.
