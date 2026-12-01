@@ -1,15 +1,14 @@
 <?php
 /**
- * Plugin Name: Catalog Mode by Link
+ * Plugin Name: Lailson Catalog Mode by Link
  * Plugin URI: https://github.com/devlailson/woocommerce-catalog-mode-by-link
  * Description: Enables WooCommerce catalog mode via a URL parameter by hiding prices, disabling purchases, and optionally blocking single product pages. Includes a WhatsApp quote button and an admin settings panel.
  * Version: 1.2.1
  * Author: Lailson Oliveira
  * Author URI: https://lailson.dev
- * Text Domain: wc-catalog-mode-by-link
+ * Text Domain: lailson-catalog-mode-by-link
  * Domain Path: /languages
  * Requires at least: 6.0
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * WC requires at least: 7.0
  * WC tested up to: 11.3
@@ -23,11 +22,8 @@ final class WC_Catalog_Mode_By_Link {
 
     const OPT_KEY = 'wc_catalog_mode_by_link_opts';
     const MENU_SLUG = 'wc-catalog-mode-by-link';
-    const TEXT_DOMAIN = 'wc-catalog-mode-by-link';
 
     public function __construct() {
-        add_action('init', [$this, 'load_textdomain']);
-
         add_action('admin_menu', [$this, 'admin_menu']);
         add_action('admin_init', [$this, 'register_settings']);
 
@@ -35,10 +31,6 @@ final class WC_Catalog_Mode_By_Link {
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
 
         add_action('before_woocommerce_init', [$this, 'declare_woocommerce_compatibility']);
-    }
-
-    public function load_textdomain() {
-        load_plugin_textdomain(self::TEXT_DOMAIN, false, dirname(plugin_basename(__FILE__)) . '/languages');
     }
 
     /**
@@ -75,8 +67,8 @@ final class WC_Catalog_Mode_By_Link {
             'query_key'       => 'catalog',
             'query_value'     => '1',
             'phone'           => '55', // Country code + number (digits only)
-            'btn_text'        => __('Request a quote on WhatsApp', self::TEXT_DOMAIN),
-            'message'         => __('Hello! I would like a quote for this product: {PRODUCT} - {URL}', self::TEXT_DOMAIN),
+            'btn_text'        => __('Request a quote on WhatsApp', 'lailson-catalog-mode-by-link'),
+            'message'         => __('Hello! I would like a quote for this product: {PRODUCT} - {URL}', 'lailson-catalog-mode-by-link'),
             'redirect'        => home_url('/'), // cart/checkout redirect
             'block_single'    => '1', // block single product pages in catalog mode
             'single_redirect' => home_url('/'), // single product redirect in catalog mode
@@ -95,6 +87,7 @@ final class WC_Catalog_Mode_By_Link {
         $v = (string)($o['query_value'] ?? '1');
 
         if ($k === '') return false;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only catalog mode toggle.
         return isset($_GET[$k]) && (string)$_GET[$k] === $v;
     }
 
@@ -208,8 +201,8 @@ final class WC_Catalog_Mode_By_Link {
      *  ========================= */
     public function admin_menu() {
         add_options_page(
-            __('WooCommerce Catalog Mode by Link', self::TEXT_DOMAIN),
-            __('WC Catalog by Link', self::TEXT_DOMAIN),
+            __('Lailson Catalog Mode by Link', 'lailson-catalog-mode-by-link'),
+            __('Lailson Catalog', 'lailson-catalog-mode-by-link'),
             'manage_options',
             self::MENU_SLUG,
             [$this, 'render_settings_page']
@@ -225,23 +218,23 @@ final class WC_Catalog_Mode_By_Link {
 
         add_settings_section(
             'wc_cmbl_section_main',
-            __('Settings', self::TEXT_DOMAIN),
+            __('Settings', 'lailson-catalog-mode-by-link'),
             function () {
-                echo '<p>' . esc_html__('Enable catalog mode by sharing links with the URL parameter configured below (e.g., ?catalog=1).', self::TEXT_DOMAIN) . '</p>';
-                echo '<p><strong>' . esc_html__('Message variables:', self::TEXT_DOMAIN) . '</strong> <code>{PRODUCT}</code> ' . esc_html__('and', self::TEXT_DOMAIN) . ' <code>{URL}</code></p>';
+                echo '<p>' . esc_html__('Enable catalog mode by sharing links with the URL parameter configured below (e.g., ?catalog=1).', 'lailson-catalog-mode-by-link') . '</p>';
+                echo '<p><strong>' . esc_html__('Message variables:', 'lailson-catalog-mode-by-link') . '</strong> <code>{PRODUCT}</code> ' . esc_html__('and', 'lailson-catalog-mode-by-link') . ' <code>{URL}</code></p>';
             },
             self::MENU_SLUG
         );
 
         $fields = [
-            'query_key'       => __('URL parameter (key)', self::TEXT_DOMAIN),
-            'query_value'     => __('URL parameter (value)', self::TEXT_DOMAIN),
-            'phone'           => __('WhatsApp phone (digits only)', self::TEXT_DOMAIN),
-            'btn_text'        => __('Button text', self::TEXT_DOMAIN),
-            'message'         => __('WhatsApp message', self::TEXT_DOMAIN),
-            'redirect'        => __('Redirect cart/checkout to', self::TEXT_DOMAIN),
-            'block_single'    => __('Block single product pages in catalog mode?', self::TEXT_DOMAIN),
-            'single_redirect' => __('Redirect single product pages to', self::TEXT_DOMAIN),
+            'query_key'       => __('URL parameter (key)', 'lailson-catalog-mode-by-link'),
+            'query_value'     => __('URL parameter (value)', 'lailson-catalog-mode-by-link'),
+            'phone'           => __('WhatsApp phone (digits only)', 'lailson-catalog-mode-by-link'),
+            'btn_text'        => __('Button text', 'lailson-catalog-mode-by-link'),
+            'message'         => __('WhatsApp message', 'lailson-catalog-mode-by-link'),
+            'redirect'        => __('Redirect cart/checkout to', 'lailson-catalog-mode-by-link'),
+            'block_single'    => __('Block single product pages in catalog mode?', 'lailson-catalog-mode-by-link'),
+            'single_redirect' => __('Redirect single product pages to', 'lailson-catalog-mode-by-link'),
         ];
 
         foreach ($fields as $key => $label) {
@@ -295,14 +288,14 @@ final class WC_Catalog_Mode_By_Link {
 
         if ($k === 'block_single') {
             $checked = ((string)$v === '1') ? 'checked' : '';
-            echo '<label><input type="checkbox" name="' . esc_attr($name) . '" value="1" ' . $checked . '> ' . esc_html__('Yes', self::TEXT_DOMAIN) . '</label>';
-            echo '<p class="description">' . esc_html__('If enabled, visitors in catalog mode will be redirected away from single product pages.', self::TEXT_DOMAIN) . '</p>';
+            echo '<label><input type="checkbox" name="' . esc_attr($name) . '" value="1" ' . esc_attr($checked) . '> ' . esc_html__('Yes', 'lailson-catalog-mode-by-link') . '</label>';
+            echo '<p class="description">' . esc_html__('If enabled, visitors in catalog mode will be redirected away from single product pages.', 'lailson-catalog-mode-by-link') . '</p>';
             return;
         }
 
         if ($k === 'message') {
             echo '<textarea class="large-text" rows="3" name="' . esc_attr($name) . '">' . esc_textarea($v) . '</textarea>';
-            echo '<p class="description">' . esc_html__('Use {PRODUCT} and {URL}.', self::TEXT_DOMAIN) . '</p>';
+            echo '<p class="description">' . esc_html__('Use {PRODUCT} and {URL}.', 'lailson-catalog-mode-by-link') . '</p>';
             return;
         }
 
@@ -320,16 +313,16 @@ final class WC_Catalog_Mode_By_Link {
         if (!current_user_can('manage_options')) return;
 
         $o = $this->get_opts();
-        $demo_link = esc_url(add_query_arg([$o['query_key'] => $o['query_value']], home_url('/shop/')));
+        $demo_link = add_query_arg([$o['query_key'] => $o['query_value']], home_url('/shop/'));
 
         echo '<div class="wrap">';
-        echo '<h1>' . esc_html__('WooCommerce Catalog Mode by Link', self::TEXT_DOMAIN) . '</h1>';
-        echo '<p><strong>' . esc_html__('Example link:', self::TEXT_DOMAIN) . '</strong> <code>' . $demo_link . '</code></p>';
+        echo '<h1>' . esc_html__('Lailson Catalog Mode by Link', 'lailson-catalog-mode-by-link') . '</h1>';
+        echo '<p><strong>' . esc_html__('Example link:', 'lailson-catalog-mode-by-link') . '</strong> <code>' . esc_url($demo_link) . '</code></p>';
 
         echo '<form method="post" action="options.php">';
         settings_fields(self::OPT_KEY);
         do_settings_sections(self::MENU_SLUG);
-        submit_button(esc_html__('Save Changes', self::TEXT_DOMAIN));
+        submit_button(esc_html__('Save Changes', 'lailson-catalog-mode-by-link'));
         echo '</form>';
 
         echo '</div>';

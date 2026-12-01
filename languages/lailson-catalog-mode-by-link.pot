@@ -1,0 +1,122 @@
+# Copyright (C) 2026 Lailson Oliveira
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Lailson Catalog Mode by Link 1.2.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lailson-catalog-mode-by-link\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T01:15:43+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: lailson-catalog-mode-by-link\n"
+
+#. Plugin Name of the plugin
+#: wc-catalog-mode-by-link.php
+#: wc-catalog-mode-by-link.php:204
+#: wc-catalog-mode-by-link.php:319
+msgid "Lailson Catalog Mode by Link"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wc-catalog-mode-by-link.php
+msgid "https://github.com/devlailson/woocommerce-catalog-mode-by-link"
+msgstr ""
+
+#. Description of the plugin
+#: wc-catalog-mode-by-link.php
+msgid "Enables WooCommerce catalog mode via a URL parameter by hiding prices, disabling purchases, and optionally blocking single product pages. Includes a WhatsApp quote button and an admin settings panel."
+msgstr ""
+
+#. Author of the plugin
+#: wc-catalog-mode-by-link.php
+msgid "Lailson Oliveira"
+msgstr ""
+
+#. Author URI of the plugin
+#: wc-catalog-mode-by-link.php
+msgid "https://lailson.dev"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:70
+msgid "Request a quote on WhatsApp"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:71
+msgid "Hello! I would like a quote for this product: {PRODUCT} - {URL}"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:205
+msgid "Lailson Catalog"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:221
+msgid "Settings"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:223
+msgid "Enable catalog mode by sharing links with the URL parameter configured below (e.g., ?catalog=1)."
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:224
+msgid "Message variables:"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:224
+msgid "and"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:230
+msgid "URL parameter (key)"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:231
+msgid "URL parameter (value)"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:232
+msgid "WhatsApp phone (digits only)"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:233
+msgid "Button text"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:234
+msgid "WhatsApp message"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:235
+msgid "Redirect cart/checkout to"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:236
+msgid "Block single product pages in catalog mode?"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:237
+msgid "Redirect single product pages to"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:291
+msgid "Yes"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:292
+msgid "If enabled, visitors in catalog mode will be redirected away from single product pages."
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:298
+msgid "Use {PRODUCT} and {URL}."
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:320
+msgid "Example link:"
+msgstr ""
+
+#: wc-catalog-mode-by-link.php:325
+msgid "Save Changes"
+msgstr ""
